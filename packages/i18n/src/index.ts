@@ -1,9 +1,14 @@
 import { en, type Translations } from "./locales/en";
 import { es } from "./locales/es";
 import { ru } from "./locales/ru";
+import type { Language } from "./language";
 
-export const languages = ["en", "es", "ru"] as const;
-export type Language = (typeof languages)[number];
+export {
+  languages,
+  type Language,
+  isLanguage,
+  detectLanguage,
+} from "./language";
 export type { Translations };
 
 export const resources = {
