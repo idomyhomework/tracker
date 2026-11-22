@@ -14,7 +14,7 @@ export function BottomNav<T extends string>({
   onSelect,
 }: BottomNavProps<T>) {
   return (
-    <nav className="border-t border-line bg-surface2">
+    <nav className="border-t border-line bg-surface2 pb-safe-bottom">
       <ul className="flex">
         {items.map((item) => (
           <li key={item.id} className="flex-1">

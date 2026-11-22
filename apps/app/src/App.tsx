@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BottomNav, Button } from "@utp/ui";
+import { BottomNav, Button, Sheet } from "@utp/ui";
 import { modules, type ModuleId } from "./modules";
 import { useTranslation } from "react-i18next";
 import { Settings } from "./Settings";
@@ -10,24 +10,20 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const active = modules.find((m) => m.id === activeModule);
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col pt-safe-top pl-safe-left pr-safe-right">
       <header className="flex justify-end p-4">
-        <Button
-          variant="ghost"
-          onClick={() => setSettingsOpen((open) => !open)}
-        >
+        <Button variant="ghost" onClick={() => setSettingsOpen(true)}>
           {t("settings.title")}
         </Button>
       </header>
       <main className="flex-1 p-4">
-        {settingsOpen ? (
-          <Settings />
-        ) : (
-          <h1 className="font-display text-3xl uppercase text-acid">
-            {active && t(active.labelKey)}
-          </h1>
-        )}
+        <h1 className="font-display text-3xl uppercase text-acid">
+          {active && t(active.labelKey)}
+        </h1>
       </main>
+      <Sheet open={settingsOpen} onClose={() => setSettingsOpen(false)}>
+        <Settings />
+      </Sheet>
       <BottomNav
         items={modules.map((m) => ({ id: m.id, label: t(m.labelKey) }))}
         activeId={activeModule}

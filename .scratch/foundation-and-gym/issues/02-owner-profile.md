@@ -14,3 +14,7 @@
 - [ ] Schema is versioned from v1 with an explicit migration path.
 - [ ] Contract suite (save/read back, Profile scoping, soft delete, updated-at bump) passes against the Dexie implementation in Node.
 - [ ] End-to-end test: complete onboarding, reload, Profile values still shown.
+
+# Comments
+
+- From 01: the language choice is stored in localStorage behind `loadLanguage`/`saveLanguage` (apps/app/src/language.ts). Move it to the Preferences repository here.
