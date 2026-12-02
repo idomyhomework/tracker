@@ -28,6 +28,11 @@ export default {
         "safe-left": "env(safe-area-inset-left)",
         "safe-right": "env(safe-area-inset-right)",
       },
+      borderRadius: {
+        chip: "0.5rem",
+        control: "0.75rem",
+        card: "1rem",
+      },
     },
   },
 };
