@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] One install and one command start the app; the empty site app also builds.
-- [ ] Shell renders with bottom navigation; Modules not yet built are not shown.
-- [ ] First launch picks EN, ES or RU from the device locale; a setting switches language and the choice survives reload.
-- [ ] Every user-facing string is a translation key; the build fails when a key is missing in any of EN/ES/RU.
-- [ ] Design tokens (colors, type, spacing, radii) and base components (Button, Input, Modal, Sheet, Tabs, BottomNav, Toast) exist and are used by the shell.
-- [ ] Installable PWA that opens full-screen and respects iPhone safe areas.
-- [ ] Unit test runner passes with at least one domain test; an end-to-end test switches language and asserts a translated label.
+- [x] One install and one command start the app; the empty site app also builds.
+- [x] Shell renders with bottom navigation; Modules not yet built are not shown.
+- [x] First launch picks EN, ES or RU from the device locale; a setting switches language and the choice survives reload.
+- [x] Every user-facing string is a translation key; the build fails when a key is missing in any of EN/ES/RU.
+- [x] Design tokens (colors, type, spacing, radii) and base components (Button, Input, Modal, Sheet, Tabs, BottomNav, Toast) exist and are used by the shell.
+- [x] Installable PWA that opens full-screen and respects iPhone safe areas.
+- [x] Unit test runner passes with at least one domain test; an end-to-end test switches language and asserts a translated label.
