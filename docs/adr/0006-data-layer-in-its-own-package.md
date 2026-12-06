@@ -1,0 +1,3 @@
+# The data layer lives in its own package
+
+Repository interfaces, the IndexedDB (Dexie) implementation and the shared contract test suite live in `packages/data`, not inside `apps/app`. The contract suite has to run in Node (fake-indexeddb) today and against the cloud implementation in stage 6, and both implementations must satisfy the same interfaces; keeping them together in one package with its own test runner makes that one `pnpm test`. The app depends on `@utp/data` but its UI and stores import only the interfaces and a factory, never Dexie (ADR 0003). `packages/domain` stays free of storage code.

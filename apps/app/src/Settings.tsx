@@ -11,7 +11,7 @@ export function Settings() {
     : "en";
 
   function choose(language: Language) {
-    saveLanguage(language);
+    void saveLanguage(language);
     void i18n.changeLanguage(language);
   }
 

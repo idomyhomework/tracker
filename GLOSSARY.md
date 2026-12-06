@@ -36,6 +36,10 @@ _Avoid_: Main profile, my profile, default profile
 A Coach-plan capability letting one Account manage several Profiles in Gym and Diet, switching between them. Mandala, Habits and Notes stay with the Account and are unaffected.
 _Avoid_: Trainer mode, multi-profile, team
 
+**Goal**:
+What a Profile wants from their body: lose weight, maintain, or gain. Drives the Daily Target. Not the training focus of a Program.
+_Avoid_: Objective, aim, target (reserved for Daily Target and Target Date)
+
 ### Plans
 
 **Plan**:

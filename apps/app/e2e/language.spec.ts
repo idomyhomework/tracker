@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
-
+import { completeOnboarding } from "./onboarding.js";
 test("switching language translates the navigation and survives reload", async ({
   page,
 }) => {
   await page.goto("/");
+  await completeOnboarding(page);
   const nav = page.getByRole("navigation");
   await expect(nav.getByRole("button", { name: "Gym" })).toBeVisible();
 
@@ -22,6 +23,7 @@ test.describe("on a Spanish device", () => {
 
   test("first launch picks Spanish", async ({ page }) => {
     await page.goto("/");
+    await completeOnboarding(page);
     await expect(
       page.getByRole("navigation").getByRole("button", { name: "Gimnasio" }),
     ).toBeVisible();

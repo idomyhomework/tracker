@@ -1,12 +1,16 @@
-import { detectLanguage, isLanguage, type Language } from "@utp/i18n";
+import { detectLanguage, type Language } from "@utp/i18n";
+import { repositories } from "./repositories";
 
-const STORAGE_KEY = "utp.language";
-
-export function loadLanguage(): Language {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return isLanguage(saved) ? saved : detectLanguage(navigator.languages);
+export async function loadLanguage(): Promise<Language> {
+  try {
+    const { language } = await repositories.preferences.get();
+    return language ?? detectLanguage(navigator.languages);
+  } catch {
+    // Storage unavailable (e.g. some private modes): the app must still start.
+    return detectLanguage(navigator.languages);
+  }
 }
 
-export function saveLanguage(language: Language): void {
-  localStorage.setItem(STORAGE_KEY, language);
+export async function saveLanguage(language: Language): Promise<void> {
+  await repositories.preferences.update({ language });
 }

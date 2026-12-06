@@ -1,6 +1,5 @@
 # CLAUDE.md
 
-
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
 Tradeoff: These guidelines bias toward caution over speed. For trivial tasks, use judgment.
@@ -10,6 +9,7 @@ Tradeoff: These guidelines bias toward caution over speed. For trivial tasks, us
 Don't assume. Don't hide confusion. Surface tradeoffs.
 
 Before implementing:
+
 - State your assumptions explicitly. If uncertain, ask.
 - If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
@@ -32,12 +32,14 @@ Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, sim
 Touch only what you must. Clean up only your own mess.
 
 When editing existing code:
+
 - Don't "improve" adjacent code, comments, or formatting.
 - Don't refactor things that aren't broken.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it - don't delete it.
 
 When your changes create orphans:
+
 - Remove imports/variables/functions that YOUR changes made unused.
 - Don't remove pre-existing dead code unless asked.
 
@@ -48,16 +50,18 @@ The test: Every changed line should trace directly to the user's request.
 Define success criteria. Loop until verified.
 
 Transform tasks into verifiable goals:
+
 - "Add validation" → "Write tests for invalid inputs, then make them pass"
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
 For multi-step tasks, state a brief plan:
+
 1. [Step] → verify: [check]
 2. [Step] → verify: [check]
 3. [Step] → verify: [check]
 
-5. Project Idea
+4. Project Idea
 
 Ultra Tracker Pro (working name): a local-first self-improvement app. **Core Modules**: Gym, Diet, Mandala. **Supporting Modules**: Habits, Notes. Runs on web, iOS and Android (Capacitor); EN, ES, RU from day one. A from-scratch rewrite of the abandoned Forge Vault PWA; old code is reference only, never copied wholesale.
 
@@ -69,7 +73,7 @@ Ultra Tracker Pro (working name): a local-first self-improvement app. **Core Mod
 
 ## Stack
 
-- pnpm workspaces monorepo: `apps/app` (React + Vite + TS + Tailwind v3, Dexie, Zustand, i18next, Capacitor), `apps/site` (Astro, public SEO site), `packages/domain`, `packages/ui`, `packages/i18n`.
+- pnpm workspaces monorepo: `apps/app` (React + Vite + TS + Tailwind v3, Dexie, Zustand, i18next, Capacitor), `apps/site` (Astro, public SEO site), `packages/domain`, `packages/data`, `packages/ui`, `packages/i18n`.
 - Backend: Supabase in the EU region, reached only through our own data layer (ADR 0003).
 - Payments: RevenueCat is the single source of truth for an Account's Plan (Free / Pro / Coach).
 - Analytics: PostHog EU, events only.

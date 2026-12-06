@@ -18,3 +18,5 @@
 # Comments
 
 - From 01: the language choice is stored in localStorage behind `loadLanguage`/`saveLanguage` (apps/app/src/language.ts). Move it to the Preferences repository here.
+
+- Profile scoping moves to 04: ticket 02 has no Gym repository yet, so the contract check "records of one Profile are never returned for another" is written against the first real one (Programs) in 04 instead of a speculative generic repository.

@@ -3,12 +3,17 @@ import { BottomNav, Button, Sheet } from "@utp/ui";
 import { modules, type ModuleId } from "./modules";
 import { useTranslation } from "react-i18next";
 import { Settings } from "./Settings";
+import { Onboarding } from "./Onboarding";
+import { useProfileStore } from "./profileStore";
 
 function App() {
   const [activeModule, setActiveModule] = useState<ModuleId>("gym");
   const { t } = useTranslation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const active = modules.find((m) => m.id === activeModule);
+  const profileStatus = useProfileStore((store) => store.state.status);
+  if (profileStatus === "loading") return null;
+  if (profileStatus === "missing") return <Onboarding />;
   return (
     <div className="flex min-h-dvh flex-col pt-safe-top pl-safe-left pr-safe-right">
       <header className="flex justify-end p-4">
