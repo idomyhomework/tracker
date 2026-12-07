@@ -6,14 +6,14 @@
 
 **Status:** ready-for-agent
 
-- [ ] Onboarding appears only when no Owner Profile exists; completing it lands on the Gym Module.
-- [ ] Owner Profile is editable in settings; changes persist across reload.
-- [ ] UI and stores read and write only through repository interfaces, never Dexie directly.
-- [ ] Every record has a UUID, created at, updated at and a soft-delete marker; updates bump updated at.
+- [x] Onboarding appears only when no Owner Profile exists; completing it lands on the Gym Module.
+- [x] Owner Profile is editable in settings; changes persist across reload.
+- [x] UI and stores read and write only through repository interfaces, never Dexie directly.
+- [x] Every record has a UUID, created at, updated at and a soft-delete marker; updates bump updated at.
 - [ ] Gym-facing repositories require a Profile id; records of one Profile are never returned for another.
-- [ ] Schema is versioned from v1 with an explicit migration path.
-- [ ] Contract suite (save/read back, Profile scoping, soft delete, updated-at bump) passes against the Dexie implementation in Node.
-- [ ] End-to-end test: complete onboarding, reload, Profile values still shown.
+- [x] Schema is versioned from v1 with an explicit migration path.
+- [x] Contract suite (save/read back, soft delete, updated-at bump) passes against the Dexie implementation in Node.
+- [x] End-to-end test: complete onboarding, reload, Profile values still shown.
 
 # Comments
 

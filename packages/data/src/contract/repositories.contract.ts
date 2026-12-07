@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { ProfileData } from "../profile";
 import type { Repositories } from "../repositories";
 import type { TestClock } from "./clock";
+import type { Profile, ProfileData } from "../profile";
 
 export interface ContractEnv extends Repositories {
   clock: TestClock;
+  /** Test-only: the stored row, soft-deleted or not, bypassing the repository. */
+  storedProfile: (id: string) => Promise<Profile | null>;
 }
 
 const UUID =
@@ -32,6 +34,19 @@ export function runRepositoryContract(
     });
 
     describe("profiles", () => {
+      it("keeps a removed Profile stored with deletedAt and a bumped updatedAt", async () => {
+        const saved = await env.profiles.saveOwner(owner);
+        env.clock.advance(MINUTE);
+
+        await env.profiles.remove(saved.id);
+
+        const removedAt = saved.createdAt + MINUTE;
+        expect(await env.storedProfile(saved.id)).toEqual({
+          ...saved,
+          deletedAt: removedAt,
+          updatedAt: removedAt,
+        });
+      });
       it("has no Owner Profile before onboarding", async () => {
         expect(await env.profiles.getOwner()).toBeNull();
       });

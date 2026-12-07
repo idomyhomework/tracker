@@ -22,6 +22,18 @@ export const ru: Translations = {
   nav: {
     gym: "Зал",
   },
-  settings: { title: "Настройки", language: "Язык" },
+  settings: {
+    title: "Настройки",
+    language: "Язык",
+    profile: "Профиль",
+    save: "Сохранить",
+    saved: "Сохранено",
+    back: "Назад",
+  },
   language: { en: "English", es: "Español", ru: "Русский" },
+  storageError: {
+    title: "Хранилище недоступно",
+    body: "Не удалось прочитать данные на этом устройстве. Причиной может быть приватный режим или заполненное хранилище.",
+    retry: "Повторить",
+  },
 };

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Settings } from "./Settings";
 import { Onboarding } from "./Onboarding";
 import { useProfileStore } from "./profileStore";
+import { StorageError } from "./StorageError";
 
 function App() {
   const [activeModule, setActiveModule] = useState<ModuleId>("gym");
@@ -13,6 +14,7 @@ function App() {
   const active = modules.find((m) => m.id === activeModule);
   const profileStatus = useProfileStore((store) => store.state.status);
   if (profileStatus === "loading") return null;
+  if (profileStatus === "error") return <StorageError />;
   if (profileStatus === "missing") return <Onboarding />;
   return (
     <div className="flex min-h-dvh flex-col pt-safe-top pl-safe-left pr-safe-right">
@@ -27,7 +29,7 @@ function App() {
         </h1>
       </main>
       <Sheet open={settingsOpen} onClose={() => setSettingsOpen(false)}>
-        <Settings />
+        {settingsOpen && <Settings />}
       </Sheet>
       <BottomNav
         items={modules.map((m) => ({ id: m.id, label: t(m.labelKey) }))}

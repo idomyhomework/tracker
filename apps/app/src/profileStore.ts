@@ -5,6 +5,7 @@ import { repositories } from "./repositories";
 type ProfileState =
   | { status: "loading" }
   | { status: "missing" }
+  | { status: "error" }
   | { status: "ready"; profile: Profile };
 
 interface ProfileStore {
@@ -17,10 +18,16 @@ export const useProfileStore = create<ProfileStore>()((set) => ({
   state: { status: "loading" },
 
   load: async () => {
-    const profile = await repositories.profiles.getOwner();
-    set({
-      state: profile ? { status: "ready", profile } : { status: "missing" },
-    });
+    try {
+      const profile = await repositories.profiles.getOwner();
+      set({
+        state: profile ? { status: "ready", profile } : { status: "missing" },
+      });
+    } catch (error) {
+      // Storage unavailable (blocked, private mode, quota): show it instead of a blank app.
+      console.error(error);
+      set({ state: { status: "error" } });
+    }
   },
 
   save: async (data) => {

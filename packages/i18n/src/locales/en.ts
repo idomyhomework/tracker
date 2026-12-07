@@ -16,8 +16,20 @@ export const en = {
   nav: {
     gym: "Gym",
   },
-  settings: { title: "Settings", language: "Language" },
+  settings: {
+    title: "Settings",
+    language: "Language",
+    profile: "Profile",
+    save: "Save",
+    saved: "Saved",
+    back: "Back",
+  },
   language: { en: "English", es: "Español", ru: "Русский" },
+  storageError: {
+    title: "Storage unavailable",
+    body: "Your data couldn't be read on this device. Private browsing or full storage can cause this.",
+    retry: "Try again",
+  },
 };
 
 export type Translations = typeof en;

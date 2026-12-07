@@ -9,6 +9,7 @@ test("switching language translates the navigation and survives reload", async (
   await expect(nav.getByRole("button", { name: "Gym" })).toBeVisible();
 
   await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Language" }).click();
   await page.getByRole("button", { name: "Русский" }).click();
   await page.keyboard.press("Escape");
 

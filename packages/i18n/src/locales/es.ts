@@ -18,6 +18,18 @@ export const es: Translations = {
   nav: {
     gym: "Gimnasio",
   },
-  settings: { title: "Ajustes", language: "Idioma" },
+  settings: {
+    title: "Ajustes",
+    language: "Idioma",
+    profile: "Perfil",
+    save: "Guardar",
+    saved: "Guardado",
+    back: "Atrás",
+  },
   language: { en: "English", es: "Español", ru: "Русский" },
+  storageError: {
+    title: "Almacenamiento no disponible",
+    body: "No se han podido leer tus datos en este dispositivo. Puede deberse a la navegación privada o a que el almacenamiento está lleno.",
+    retry: "Reintentar",
+  },
 };
